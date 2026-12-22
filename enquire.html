@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquire</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* Figma frame 823:544 "Enquire page" — 1200 × 1059 */
+  .page { --h: 1059; background: #fff; }
+
+  .headline { font-family: 'DM Serif Display', Georgia, serif; font-size: 48px; color: #000; line-height: normal; white-space: nowrap; }
+
+  /* contact folders (icon 87 × 74 + DM Sans label). The link box never moves; only the icon and
+     label float up and grow a little under the pointer, so the hit area stays put. */
+  .contact { display: block; color: #000; text-decoration: none; cursor: pointer; }
+  .contact img {
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 0 0 transparent);
+    transition: translate .3s cubic-bezier(.22, .7, .25, 1), scale .3s cubic-bezier(.22, .7, .25, 1), filter .3s ease;
+  }
+  .contact span {
+    position: absolute;
+    font-family: 'DM Sans', system-ui, sans-serif; font-weight: 500; font-variation-settings: "opsz" 14;
+    font-size: 20px; line-height: normal; white-space: nowrap;
+    transition: translate .3s cubic-bezier(.22, .7, .25, 1), color .2s ease;
+  }
+  .contact:hover img, .contact:focus-visible img {
+    translate: 0 -10px; scale: 1.12;
+    filter: drop-shadow(0 8px 8px #0000002e);
+  }
+  .contact:hover span, .contact:focus-visible span { translate: 0 -4px; color: var(--rose); }
+  .contact:active img { scale: 1.06; }
+  .contact:focus-visible { outline: none; }
+  .contact:focus-visible span { text-decoration: underline 2px var(--rose); text-underline-offset: 4px; }
+  .fit-hero { transform-origin: 600px 150px; }
+
+  /* Figma positions */
+  .headline  { left: 81px; top: 181px; }
+  .photo     { left: 362px; top: 352px; width: 413px; height: 619px; }
+  /* the Save / Copy / More card: a faded crop, exactly as in Figma (node 826:608) */
+  .menu-card { left: 664px; top: 656px; width: 162px; height: 80px; overflow: hidden; opacity: .4; }
+  .menu-card img { position: absolute; left: -0.07%; top: -18.75%; width: 100.15%; height: 118.75%; max-width: none; }
+  .contact   { width: 87px; height: 108px; }
+  .contact img { position: absolute; left: 0; top: 0; width: 87px; height: 74px; }
+  .contact span { left: 50%; top: 82px; transform: translateX(-50%); }
+  .contact[data-contact="email"]     { left: 197px; top: 334px; }
+  .contact[data-contact="linkedin"]  { left: 844px; top: 453px; }
+  .contact[data-contact="instagram"] { left: 989px; top: 636px; }
+  .contact[data-contact="resume"]    { left: 295px; top: 662px; }
+
+  /* Phones keep the Figma arrangement as it is, scaled to the screen's width. */
+</style>
+</head>
+<body>
+<main class="page" data-top="150" data-focus="990" data-bottom="1059" data-min-k="0.55">
+
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="work.html">Work</a>
+    <a href="services.html">Services</a>
+    <a href="enquire.html" aria-current="page">Enquire</a>
+  </nav>
+
+  <!-- Opening: everything but the bar -->
+  <div class="zone fit-hero">
+
+    <h1 class="a headline">Have a Project in mind???</h1>
+
+    <div class="a photo"><img class="fill" src="assets/enquire/image108.png" alt="The designer holding a white box, with a cherry, earphones and heart stickers around her"></div>
+    <div class="a menu-card"><img src="assets/enquire/image113.png" alt=""></div>
+
+    <!-- Contact folders: email opens a new message; the others open in a new tab. -->
+    <a class="a contact" data-contact="email" href="mailto:natashahn252003@gmail.com" aria-label="Email me at natashahn252003@gmail.com">
+      <img src="assets/enquire/image109.png" alt="">
+      <span>Email</span>
+    </a>
+    <a class="a contact" data-contact="linkedin" href="https://www.linkedin.com/in/hnnatasha/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
+      <img src="assets/enquire/image109.png" alt="">
+      <span>LinkedIn</span>
+    </a>
+    <a class="a contact" data-contact="instagram" href="https://www.instagram.com/natdesigndiary/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">
+      <img src="assets/enquire/image109.png" alt="">
+      <span>Instagram</span>
+    </a>
+    <a class="a contact" data-contact="resume" href="https://drive.google.com/file/d/15drzFRLaShj-PnTixfYF2JOG3q7HTvjd/view?usp=drivesdk" target="_blank" rel="noopener" aria-label="CV Resume (opens in a new tab)">
+      <img src="assets/enquire/image109.png" alt="">
+      <span>CV Resume</span>
+    </a>
+  </div>
+
+</main>
+<script>
+  // Fit the 1200px design to the window. --s scales the page to the window's width. On desktop-shaped
+  // windows the opening section (.fit-hero) also shrinks by --k so it is seen whole on the first screen:
+  // the page's data-top is where it starts, data-focus where it must end, data-bottom where it really ends.
+  (function () {
+    var root = document.documentElement, page = document.querySelector('.page'), d = page.dataset;
+    var desktop = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)');
+    function fit() {
+      var s = Math.min(1, root.clientWidth / 1200), fold = innerHeight / s, wide = desktop.matches, k = 1, cut = 0;
+      root.style.setProperty('--s', s);
+      root.classList.toggle('is-desktop', wide);
+      if (wide && d.focus) {
+        var top = +d.top, focus = +d.focus, bottom = +(d.bottom || d.focus);
+        k = Math.max(+(d.minK || .6), Math.min(1, (fold - top - 28) / (focus - top)));
+        cut = (bottom - top) * (1 - k);
+      }
+      page.style.setProperty('--k', k);
+      page.style.setProperty('--cut', cut);
+      if (window.pageFit) window.pageFit({ s: s, fold: fold, wide: wide, k: k, page: page });
+    }
+    fit();
+    addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>

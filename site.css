@@ -1,0 +1,184 @@
+/* Shared styles for every page of the site. Fonts live in fonts.css. */
+:root {
+  --ink: #5a1005;
+  --rose: #a64262;
+  --btn-bg: #a6426233;
+  --btn-border: #a6426280;
+  --btn-text: #00000080;
+  --s: 1; /* page scale, set by script for viewports narrower than the 1200px design */
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  font-family: 'Esteban', Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* Each Figma frame is a fixed 1200px wide canvas, scaled down on small screens.
+   Its height is --h (design px) less --cut, the space saved when the opening section is fitted. */
+.page {
+  position: relative;
+  width: 1200px;
+  height: calc((var(--h) - var(--cut, 0)) * 1px);
+  margin: 0 auto;
+  overflow: hidden;
+  zoom: var(--s);
+}
+
+/* Wider than the design: show the pieces that run past the 1200px frame (the calendar window, its
+   sticky note) whole, instead of slicing them off in the middle of the screen. */
+@media (min-width: 1201px) {
+  .page { overflow-x: visible; overflow-y: clip; }
+}
+
+/* ---------- Fitting the first screen on desktop ----------
+   On desktop-shaped windows the script at the end of each page shrinks the opening section (.fit-hero)
+   by --k so it is seen whole before scrolling, and lifts what follows it (.fit-after) by --cut.
+   A zone has no height, so it never covers or catches the pointer for anything else. */
+.zone { position: absolute; left: 0; top: 0; width: 100%; height: 0; }
+.fit-hero { scale: var(--k, 1); }
+.fit-after { translate: 0 calc(var(--cut, 0) * -1px); }
+
+/* one real screen pixel, in design px (for type that must stay readable when the page is scaled down) */
+:root { --u: calc(1px / var(--s)); }
+
+p, h1, h2 { margin: 0; font-weight: 400; line-height: normal; }
+
+/* ---------- Layout helpers ---------- */
+.a  { position: absolute; }
+.cx { transform: translateX(-50%); }
+
+/* .it is a layer's bounding box in Figma; its child is the layer at its own size, rotated about the centre. */
+.it {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.it > * { flex: none; position: relative; }
+
+/* image that fills its box */
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+/* image cropped inside its box (Figma "crop" fill) */
+.crop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.crop > img { position: absolute; max-width: none; user-select: none; }
+
+.nowrap { white-space: nowrap; }
+
+/* ---------- Top navigation ----------
+   One layout on every page: centred, evenly spaced, same top. Every link is the same pill box
+   (same height, padding and type size), so the active pill never changes the row's alignment. */
+.nav {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 26px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 30px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+.nav a:hover { background: #a6426214; color: var(--rose); }
+.nav a[aria-current="page"] { background: var(--rose); color: #fff; }
+
+/* Phones: the page is scaled to about a third, so the bar is sized in real pixels and floats on a
+   soft white backing so it stays readable over the artwork. */
+@media (max-width: 699px) {
+  .nav {
+    top: calc(10 * var(--u));
+    gap: calc(2 * var(--u));
+    padding: calc(4 * var(--u));
+    background: #ffffffe0;
+    box-shadow: 0 calc(2 * var(--u)) calc(14 * var(--u)) #0000001f;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .nav a { height: calc(36 * var(--u)); padding: 0 calc(13 * var(--u)); font-size: calc(16 * var(--u)); }
+}
+@media (max-width: 359px) {
+  .nav a { padding: 0 calc(9 * var(--u)); font-size: calc(15 * var(--u)); }
+}
+.nav a:focus-visible,
+.links a:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- "check out my links" buttons (387 × 76) ---------- */
+.links {
+  position: absolute;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.links a {
+  display: block;
+  width: 387px;
+  height: 76px;
+  padding-top: 21px;
+  border: 1px solid var(--btn-border);
+  border-radius: 55px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 24px;
+  line-height: normal;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.links a:hover { background: #a642624d; color: #000000b3; }
+.links a:active { transform: scale(.985); }
+
+/* ---------- Beige pill links ("Click here", "Back to Services") ---------- */
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 10px 10px 16px;
+  background: #f1ece9;
+  border-radius: 23px;
+  filter: drop-shadow(0 4px 6.1px #00000040);
+  color: #f77488;
+  font-family: 'Enriqueta', Georgia, serif;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter .2s ease, background-color .2s ease;
+}
+.chip:hover { background: #fff; filter: drop-shadow(0 6px 10px #00000055); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

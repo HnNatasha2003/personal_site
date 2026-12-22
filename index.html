@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hey there, thanks for stopping by!</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  :root { --bg: #ffecf2; }
+  html, body { background: var(--bg); }
+
+  /* 1200 × 3143 design frame */
+  .page { --h: 3143; background: var(--bg); }
+
+  /* ---------- Hero collage (group 141:64) ---------- */
+  .collage {
+    position: absolute;
+    left: 118px;
+    top: 72px;
+    width: 936px;
+    height: 1052px;
+  }
+
+  /* An item is the rotated layer's bounding box; its child is the image at its own size, rotated about the centre. */
+  .item {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .item > .layer {
+    flex: none;
+    position: relative;
+  }
+  .item img,
+  .plain img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+  }
+  .plain { position: absolute; }
+
+  /* cropped fills */
+  .crop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .crop img { inset: auto; object-fit: fill; }
+
+  /* bed */
+  .bed       { left: 36px; top: 38px; width: 900px; height: 1014px; }
+  /* bow on pillow */
+  .bow       { left: 229px; top: 119px; width: 73.661px; height: 75.594px; }
+  .bow .layer      { width: 65.843px; height: 68.064px; transform: rotate(-7.01deg); }
+  /* teddy */
+  .teddy     { left: 612px; top: 249px; width: 190.109px; height: 210.371px; }
+  .teddy .layer    { width: 152.692px; height: 179.99px; transform: rotate(13.34deg); }
+  /* t-shirt */
+  .tee       { left: 338.72px; top: 216.34px; width: 285.559px; height: 275.315px; }
+  .tee .layer      { width: 269px; height: 258px; transform: rotate(-3.81deg); }
+  /* jeans */
+  .jeans     { left: 293.88px; top: 437.81px; width: 374.748px; height: 593.018px; }
+  .jeans .layer    { width: 298.582px; height: 556.163px; transform: rotate(-8.19deg); }
+  /* sneakers */
+  .shoes     { left: 87px; top: 769px; width: 230.303px; height: 238.91px; }
+  .shoes .layer    { width: 174px; height: 189px; transform: rotate(-158.94deg) scaleY(-1); }
+  /* laptop shadow / base */
+  .laptop    { left: 525px; top: 531px; width: 316.432px; height: 252.704px; }
+  .laptop .layer   { width: 275.412px; height: 175.528px; transform: rotate(-18.18deg); }
+  /* planner */
+  .planner   { left: 191.51px; top: 309.01px; width: 165.973px; height: 180.97px; }
+  .planner .layer  { width: 129px; height: 151px; transform: rotate(-16.18deg); }
+  /* stickered notebook */
+  .notebook  { left: 176.98px; top: 374.91px; width: 165.047px; height: 181.174px; }
+  .notebook .layer { width: 139px; height: 159px; transform: rotate(-10.24deg); }
+  /* makeup brushes */
+  .brushes   { left: 140px; top: 542px; width: 139.305px; height: 185.559px; }
+  .brushes .layer  { width: 107px; height: 167px; transform: rotate(11.97deg); }
+  /* lip gloss */
+  .gloss     { left: 205px; top: 665px; width: 73.853px; height: 62.665px; }
+  .gloss .layer    { width: 19.048px; height: 78.356px; transform: rotate(52.67deg); }
+  /* "I'm a designer" screen */
+  .screen    { left: 548px; top: 542px; width: 267.432px; height: 214.717px; }
+  .screen .layer   { width: 232.415px; height: 150.708px; transform: rotate(-17.86deg); }
+  .screen .crop img { left: -1.95%; top: -71.24%; width: 105.96%; height: 240.69%; }
+  /* clips */
+  .clips     { left: 269px; top: 572px; width: 87.676px; height: 84.941px; }
+  .clips .layer    { width: 60px; height: 67px; transform: rotate(61.03deg); }
+  /* sparkles */
+  .sparkle-bl { left: 0; top: 841px; width: 71px; height: 74px; }
+  .sparkle-tr {
+    left: 888px; top: 0;
+    width: 48px; height: 50.23px;
+    animation:
+      sparkle-w 2s linear infinite,
+      sparkle-h 2s linear infinite;
+  }
+  @keyframes sparkle-h {
+    0%     { height: 50.23px; }
+    4.448% { height: 64.478px; animation-timing-function: step-end; }
+    100%   { height: 75.345px; }
+  }
+  @keyframes sparkle-w {
+    0%    { width: 48px; }
+    7.84% { width: 72px; }
+    100%  { width: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sparkle-tr { animation: none; }
+  }
+  /* coffee */
+  .coffee    { left: 688px; top: 784px; width: 114px; height: 114px; }
+  /* portrait */
+  .portrait  { left: 346.41px; top: 24.64px; width: 205.176px; height: 203.288px; }
+  .portrait .layer { width: 195px; height: 193px; transform: rotate(-3.11deg); }
+  .portrait .crop img { left: -0.04%; top: 0; width: 100.08%; height: 132.12%; }
+
+  /* ---------- Intro + links ---------- */
+  .intro {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    color: var(--ink);
+    text-align: center;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .intro--title    { top: 1174px; width: 342px; font-size: 36px; }
+  .intro--subtitle { top: 1295px; font-size: 24px; white-space: nowrap; margin-left: 0.5px; }
+
+  .links { top: 1362px; left: calc(50% + 0.5px); }
+
+  /* ---------- Designer Dinner (group 140:298) ---------- */
+  .dinner {
+    position: absolute;
+    left: -68px;
+    top: 1694px;
+    width: 1330px;
+    height: 1449px;
+  }
+  .dinner .table { left: 0; top: 0; width: 1330px; height: 1449px; }
+  .dinner .table .crop img { left: 4.67%; top: 0; width: 90.66%; height: 100%; }
+  .dinner .title-slice { left: 4px; top: 467px; width: 323px; height: 72px; }
+  .dinner .title-slice .crop img { left: -40.41%; top: -137.54%; width: 373.31%; height: 2012.5%; }
+
+  /* ---------- Desktop: the opening as two columns ----------
+     The collage is fitted to the first screen on the left and the greeting and links sit beside it,
+     so both are seen before scrolling; the Designer Dinner starts right below the first screen. */
+  .split .collage { left: calc(var(--cl) * 1px); top: calc(var(--ct) * 1px); transform-origin: 0 0; scale: var(--kc); }
+  .split .intro--title    { top: calc(var(--bt) * 1px); left: calc(var(--cx) * 1px); }
+  .split .intro--subtitle { top: calc((var(--bt) + 121) * 1px); left: calc((var(--cx) + .5) * 1px); margin-left: 0; }
+  .split .links           { top: calc((var(--bt) + 188) * 1px); left: calc((var(--cx) + .5) * 1px); }
+  .split .dinner          { top: calc((1694 - var(--cut)) * 1px); }
+
+  /* ---------- Phones: the greeting and links at a readable size ----------
+     The page is scaled to about a third, so these are sized in real pixels (--u) and the
+     Designer Dinner moves down to make room for them. */
+  @media (max-width: 699px) {
+    .intro--title    { top: 1150px; width: calc(330 * var(--u)); font-size: calc(26 * var(--u)); }
+    .intro--subtitle { top: calc(1150px + 82 * var(--u)); font-size: calc(16 * var(--u)); }
+    .links           { top: calc(1150px + 124 * var(--u)); gap: calc(12 * var(--u)); }
+    .links a {
+      display: flex; align-items: center; justify-content: center; padding: 0;
+      width: calc(290 * var(--u)); height: calc(52 * var(--u)); font-size: calc(18 * var(--u));
+    }
+    .dinner { top: calc(1150px + 336 * var(--u)); }
+    .page   { height: calc(1150px + 336 * var(--u) + 1449px); }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="collage" aria-label="Flat-lay of my favourite things on a gingham bed">
+    <div class="plain bed"><img src="assets/image33.png" alt=""></div>
+    <div class="item bow"><div class="layer"><img src="assets/image34.png" alt=""></div></div>
+    <div class="item teddy"><div class="layer"><img src="assets/image35.png" alt=""></div></div>
+    <div class="item tee"><div class="layer"><img src="assets/image37.png" alt=""></div></div>
+    <div class="item jeans"><div class="layer"><img src="assets/image36.png" alt=""></div></div>
+    <div class="item shoes"><div class="layer"><img src="assets/image39.png" alt=""></div></div>
+    <div class="item laptop"><div class="layer"><img src="assets/image40.png" alt=""></div></div>
+    <div class="item planner"><div class="layer"><img src="assets/image43.png" alt=""></div></div>
+    <div class="item notebook"><div class="layer"><img src="assets/image42.png" alt=""></div></div>
+    <div class="item brushes"><div class="layer"><img src="assets/image45.png" alt=""></div></div>
+    <div class="item gloss"><div class="layer"><img src="assets/image46.png" alt=""></div></div>
+    <div class="item screen"><div class="layer"><div class="crop"><img src="assets/image22.png" alt="Laptop screen reading “I'm a designer,”"></div></div></div>
+    <div class="item clips"><div class="layer"><img src="assets/image47.png" alt=""></div></div>
+    <div class="plain sparkle-bl"><img src="assets/image49.png" alt=""></div>
+    <div class="plain sparkle-tr"><img src="assets/image49.png" alt=""></div>
+    <div class="plain coffee"><img src="assets/image51.png" alt=""></div>
+    <div class="item portrait"><div class="layer"><div class="crop"><img src="assets/portrait.png" alt="Portrait"></div></div></div>
+  </div>
+
+  <h1 class="intro intro--title">Hey there, thanks for stopping by!</h1>
+  <p class="intro intro--subtitle">check out my links below</p>
+
+  <ul class="links">
+    <li><a href="work.html">Work</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="enquire.html">Enquire</a></li>
+  </ul>
+
+  <section class="dinner" aria-label="My Designer Dinner lately: Photoshop, Illustrator, After Effects, Gmail, ChatGPT and more">
+    <div class="plain table"><div class="crop"><img src="assets/image52.png" alt=""></div></div>
+    <div class="plain title-slice"><div class="crop"><img src="assets/image52.png" alt=""></div></div>
+  </section>
+
+</main>
+<script>
+  // Home on desktop: collage on the left, greeting and links on the right, all within the first screen.
+  window.pageFit = function (m) {
+    var F = m.fold, split = m.wide && F < 1600, p = m.page;
+    p.classList.toggle('split', split);
+    if (!split) return;
+    var kc = Math.max(.45, Math.min(.7, (F - 96) / 1052)), colW = 400, gap = 64;
+    var left = (1200 - (936 * kc + gap + colW)) / 2;
+    p.style.setProperty('--kc', kc);
+    p.style.setProperty('--cl', left);
+    p.style.setProperty('--ct', (F - 1052 * kc) / 2);
+    p.style.setProperty('--cx', left + 936 * kc + gap + colW / 2);
+    p.style.setProperty('--bt', (F - 448) / 2);
+    p.style.setProperty('--cut', 1694 - Math.max(F, 520));
+  };
+</script>
+<script>
+  // Fit the 1200px design to the window. --s scales the page to the window's width. On desktop-shaped
+  // windows the opening section (.fit-hero) also shrinks by --k so it is seen whole on the first screen:
+  // the page's data-top is where it starts, data-focus where it must end, data-bottom where it really ends.
+  (function () {
+    var root = document.documentElement, page = document.querySelector('.page'), d = page.dataset;
+    var desktop = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)');
+    function fit() {
+      var s = Math.min(1, root.clientWidth / 1200), fold = innerHeight / s, wide = desktop.matches, k = 1, cut = 0;
+      root.style.setProperty('--s', s);
+      root.classList.toggle('is-desktop', wide);
+      if (wide && d.focus) {
+        var top = +d.top, focus = +d.focus, bottom = +(d.bottom || d.focus);
+        k = Math.max(+(d.minK || .6), Math.min(1, (fold - top - 28) / (focus - top)));
+        cut = (bottom - top) * (1 - k);
+      }
+      page.style.setProperty('--k', k);
+      page.style.setProperty('--cut', cut);
+      if (window.pageFit) window.pageFit({ s: s, fold: fold, wide: wide, k: k, page: page });
+    }
+    fit();
+    addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>

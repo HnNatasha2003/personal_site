@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* Figma frame 154:148 "service page" — 1200 × 4245 */
+  .page { --h: 4245; background: #fff; }
+
+  .serif { font-family: 'Enriqueta', Georgia, serif; text-align: center; }
+  .dm {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 500;
+    font-variation-settings: "opsz" 14;
+    white-space: nowrap;
+  }
+  .note { font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; font-size: 16px; color: #000; text-align: center; }
+  .fjalla { font-family: 'Fjalla One', Impact, sans-serif; }
+
+  /* "Step by Step" kraft folder → Design Process page. The folder art is a transparent cut-out, so its
+     shadow is a drop-shadow that follows the folder (a box-shadow on its rotated box left pale wedges). */
+  .process-link { position: absolute; inset: 0; color: inherit; text-decoration: none; pointer-events: none; }
+  .process-link .hit { pointer-events: auto; cursor: pointer; }           /* the folder's own box; never moves */
+  .process-link .lift { transition: translate .35s cubic-bezier(.22, .7, .25, 1); }
+  .process-link .folder-art { filter: drop-shadow(0 9px 17.1px #000000bd); }
+  /* pulled up out of the page once on hover / focus (text moves the same way as the tilted folder) */
+  .process-link:hover .folder-art, .process-link:focus-visible .folder-art { translate: 0 -12px; }
+  .process-link:hover .lift-text, .process-link:focus-visible .lift-text { translate: -2.06px -11.82px; }
+  .process-link:focus-visible { outline: none; }
+  .process-link:focus-visible h2 { text-decoration: underline 3px var(--rose); text-underline-offset: 8px; }
+
+  /* service cards on the cloche */
+  .card { border-radius: 25px; }
+  .card .fill { border-radius: 25px; }
+
+  /* calendar window */
+  .cal {
+    position: absolute;
+    left: 128px; top: 1802px;
+    width: 1124px; height: 828px;
+    background: #fbfbfb;
+    border-radius: 40px;
+    box-shadow: 0 2px 32.9px #00000040;
+    overflow: hidden;
+  }
+  .cal .dot { position: absolute; top: 28px; width: 27px; height: 27px; border-radius: 100px; }
+  .cal .ghost { position: absolute; top: 21px; height: 46px; background: #fbfbfb; opacity: .2; box-shadow: 0 2px 7.8px #00000040; }
+  .cal .day  { position: absolute; font-size: 24px; color: #000; }
+  .cal .muted { color: #b6b6b6; }
+  .ln { position: absolute; inset: -1px 0 0 0; }
+  .ln img { display: block; width: 100%; height: 100%; max-width: none; }
+  .hline { position: absolute; left: 0; width: 1072px; height: 0; }
+  .vline { position: absolute; top: 227px; width: 0; height: 601px; }
+  .vline > div { width: 601px; height: 0; transform: rotate(-90deg); }
+  .sep { position: absolute; top: 34px; width: 0; height: 20px; display: flex; align-items: center; justify-content: center; }
+  .sep > div { flex: none; position: relative; width: 20px; height: 0; transform: rotate(90deg); }
+  .fit-hero { transform-origin: 0 0; }
+  .svc-title { left: calc(50% + 297.29px); top: 72px; width: 281px; font-size: 64px; color: #ff8bfa; }
+  .svc-tag { left: calc(50% - 148.71px); top: 1107px; width: 296px; transform: translateX(-100%); font-size: 36px; color: #f03f61; text-align: right; }
+
+  /* Desktop: the butler art is fitted to the first screen from the left edge, and the heading and
+     tagline sit together in the space it leaves on the right (sized as in Figma, undoing the art's scale). */
+  .split .svc-title, .split .svc-tag { transform: none; transform-origin: 0 0; scale: calc(1 / var(--k)); text-align: left; left: calc(var(--tx) * 1px); }
+  .split .svc-title { top: calc(var(--ty) * 1px); }
+  .split .svc-tag { top: calc(var(--gy) * 1px); }
+  /* past 1200px the page edge would cut the sleeve in mid-air: fade it in instead */
+  @media (min-width: 1201px) { .butler { -webkit-mask-image: linear-gradient(90deg, #0000, #000 110px); mask-image: linear-gradient(90deg, #0000, #000 110px); } }
+</style>
+</head>
+<body>
+<main class="page" data-top="123" data-focus="1270" data-bottom="1625" data-min-k="0.45">
+
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="work.html">Work</a>
+    <a href="services.html" aria-current="page">Services</a>
+    <a href="enquire.html">Enquire</a>
+  </nav>
+
+  <!-- Hero: services served on a cloche -->
+  <section class="a fit-hero" style="left:0; top:123px; width:1071.423px; height:1502px" aria-label="Services I provide">
+    <div class="a butler" style="left:0; top:0; width:1017px; height:1502px">
+      <div class="crop"><img src="assets/services/image78.png" alt="" style="left:-5.51%; top:-0.01%; width:105.51%; height:110.07%"></div>
+    </div>
+
+    <!-- App Design -->
+    <div class="a" style="left:387px; top:249px; width:301.218px; height:260.369px">
+      <div class="it" style="left:0; top:0; width:100%; height:100%">
+        <div class="card" style="width:269px; height:219.38px; box-shadow:0 0 35.9px #00000099; transform:rotate(-9.4deg)"><img class="fill" src="assets/services/image83.png" alt=""></div>
+      </div>
+      <div class="it cx" style="left:calc(50% + 6.99px); top:53px; width:163.202px; height:148.038px">
+        <p class="serif nowrap" style="font-size:48px; color:var(--ink); transform:rotate(-8.44deg)">App<br>Design</p>
+      </div>
+    </div>
+
+    <!-- Branding -->
+    <div class="a" style="left:295px; top:707px; width:288.818px; height:254.939px">
+      <div class="it" style="left:0; top:0; width:100%; height:100%">
+        <div class="card" style="width:253px; height:210px; box-shadow:0 0 16.9px #000; transform:rotate(11.14deg)"><img class="fill" src="assets/services/image89.png" alt=""></div>
+      </div>
+      <div class="it cx" style="left:calc(50% + 6.41px); top:81px; width:199.629px; height:89.592px">
+        <p class="serif" style="width:192.889px; font-size:40px; color:#000; transform:rotate(10.93deg)">Branding</p>
+      </div>
+    </div>
+
+    <!-- Web Design -->
+    <div class="a" style="left:662px; top:253px; width:325.349px; height:308.053px">
+      <div class="it" style="left:0; top:0; width:100%; height:100%">
+        <div class="card" style="width:255.089px; height:212.051px; box-shadow:0 0 12.6px #00000099; transform:rotate(-28.49deg)"><img class="fill" src="assets/services/image85.png" alt=""></div>
+      </div>
+      <div class="it cx" style="left:calc(50% + 0.44px); top:64px; width:188.219px; height:180.364px">
+        <p class="serif nowrap" style="font-size:48px; color:var(--ink); transform:rotate(-27.03deg)">Web<br>Design</p>
+      </div>
+    </div>
+
+    <!-- Landing Pages -->
+    <div class="it" style="left:567px; top:462px; width:387.409px; height:358.521px">
+      <div style="width:322.921px; height:280.974px; transform:rotate(-15.86deg)">
+        <div class="it" style="left:0; top:0; width:100%; height:100%">
+          <div class="card" style="width:279.877px; height:224.004px; box-shadow:0 0 18.4px #00000099; transform:rotate(12.94deg)"><img class="fill" src="assets/services/image82.png" alt="" style="opacity:.9"></div>
+        </div>
+        <div class="it cx" style="left:calc(50% + 0.61px); top:52px; width:254.94px; height:175.169px">
+          <p class="serif" style="width:232.826px; font-size:48px; color:#000; transform:rotate(12.45deg)">Landing Pages</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- UX Research -->
+    <div class="a" style="left:234px; top:491px; width:301.484px; height:272.304px">
+      <div class="it" style="left:0; top:0; width:100%; height:100%">
+        <div class="card" style="width:253px; height:210.247px; box-shadow:0 0 16.7px #00000099; transform:rotate(-16.14deg)"><img class="fill" src="assets/services/image84.png" alt=""></div>
+      </div>
+      <div class="it cx" style="left:calc(50% + 2.63px); top:62.83px; width:214.322px; height:154.397px">
+        <p class="serif" style="width:192.889px; font-size:40px; color:#000; transform:rotate(-15.06deg)">UX Research</p>
+      </div>
+    </div>
+
+    <!-- UI/UX Audits -->
+    <div class="a" style="left:536px; top:862px; width:253px; height:210px">
+      <div class="a card" style="left:0; top:0; width:253px; height:210px; box-shadow:0 0 16.9px #000"><img class="fill" src="assets/services/image90.png" alt=""></div>
+      <div class="it cx" style="left:calc(50% - 0.62px); top:46px; width:194.315px; height:110.568px">
+        <p class="serif" style="width:192.889px; font-size:40px; color:#000; transform:rotate(.77deg)">UI/UX Audits</p>
+      </div>
+    </div>
+
+    <!-- Dashboard & SaaS Design -->
+    <div class="a" style="left:766.52px; top:690.07px; width:304.901px; height:277.024px">
+      <div class="it" style="left:0; top:0; width:100%; height:100%">
+        <div class="card" style="width:253px; height:210px; box-shadow:0 0 16.9px #000; transform:rotate(17.71deg)"><img class="fill" src="assets/services/image87.png" alt=""></div>
+      </div>
+      <div class="it cx" style="left:calc(50% + 1.7px); top:35.17px; width:257.609px; height:220.075px">
+        <p class="serif" style="width:219.236px; font-size:40px; color:#000; transform:rotate(17.37deg)">Dashboard &amp; SaaS Design</p>
+      </div>
+    </div>
+
+    <h1 class="a fjalla svc-title">SERVICES I PROVIDE</h1>
+    <p class="a fjalla svc-tag">LET’S TURN IDEAS INTO IMPACT.</p>
+  </section>
+
+  <!-- Everything below the opening -->
+  <div class="zone fit-after">
+
+    <!-- 7 Reasons to Choose Me (calendar) -->
+    <section class="cal" aria-label="7 reasons to choose me">
+      <div class="dot" style="left:31px; background:#fe5d63"></div>
+      <div class="dot" style="left:74px; background:#f3c302"></div>
+      <div class="dot" style="left:117px; background:#33c959"></div>
+      <div class="ghost" style="left:176px; width:93px; border-radius:30px"></div>
+      <div class="sep" style="left:224px"><div><span class="ln"><img src="assets/services/line1.svg" alt=""></span></div></div>
+      <div class="ghost" style="left:830px; width:242px; border-radius:30px"></div>
+      <div class="sep" style="left:901px"><div><span class="ln"><img src="assets/services/line1.svg" alt=""></span></div></div>
+      <div class="sep" style="left:979px"><div><span class="ln"><img src="assets/services/line1.svg" alt=""></span></div></div>
+      <p class="a dm" style="left:854px; top:31px; font-size:20px">Day</p>
+
+      <p class="day dm" style="left:182px; top:184px; color:#808080">Sun</p>
+      <p class="day dm muted" style="left:193px; top:239px">30</p>
+      <p class="day dm muted" style="left:211px; top:390px">7</p>
+      <p class="day dm muted" style="left:201px; top:540px">14</p>
+      <p class="day dm muted" style="left:202px; top:690px">21</p>
+      <p class="day dm" style="left:415px; top:184px">Mon</p>
+      <p class="day dm" style="left:405px; top:239px">1 Dec</p>
+      <p class="day dm" style="left:449px; top:390px">8</p>
+      <p class="day dm" style="left:690px; top:239px">2</p>
+      <p class="day dm" style="left:688px; top:390px">9</p>
+      <p class="day dm" style="left:919px; top:390px">10</p>
+      <p class="day dm" style="left:929px; top:239px">3</p>
+      <p class="day dm" style="left:681px; top:540px">16</p>
+      <p class="day dm" style="left:675px; top:690px">23</p>
+      <p class="day dm" style="left:915px; top:690px">24</p>
+      <p class="day dm" style="left:923px; top:540px">17</p>
+      <div class="a" style="left:431px; top:534px; width:43px; height:43px; padding:10px; border-radius:200px; background:#f03f61; display:flex; flex-direction:column; align-items:center; justify-content:center">
+        <p class="dm" style="width:100%; font-size:24px; color:#fff">15</p>
+      </div>
+      <p class="day dm" style="left:436px; top:690px">22</p>
+      <p class="day dm" style="left:671px; top:184px">Tue</p>
+      <p class="day dm" style="left:900px; top:185px">Wed</p>
+
+      <h2 class="a dm" style="left:31px; top:102px; font-size:48px; color:#000">7 Reasons to Choose <b style="font-weight:800">Me</b></h2>
+      <p class="a dm" style="left:915px; top:31px; font-size:20px">Week</p>
+      <p class="a dm" style="left:992px; top:31px; font-size:20px">Month</p>
+      <div class="ghost" style="left:285px; width:45px; border-radius:15px"></div>
+      <div class="a" style="left:296px; top:32px; width:24px; height:24px; overflow:hidden">
+        <div class="a" style="inset:25%"><img src="assets/services/add-group.svg" alt="" width="13.5" height="13.5" style="position:absolute; inset:-6.25%; display:block; width:auto; height:auto"></div>
+      </div>
+      <img class="a" src="assets/services/calendar.svg" alt="" width="28" height="28" style="left:192px; top:30px">
+
+      <div class="hline" style="top:228px"><span class="ln"><img src="assets/services/line3.svg" alt=""></span></div>
+      <div class="hline" style="top:378px"><span class="ln"><img src="assets/services/line3.svg" alt=""></span></div>
+      <div class="hline" style="top:528px"><span class="ln"><img src="assets/services/line3.svg" alt=""></span></div>
+      <div class="hline" style="top:678px"><span class="ln"><img src="assets/services/line3.svg" alt=""></span></div>
+      <div class="vline it" style="left:240px"><div><span class="ln"><img src="assets/services/line4.svg" alt=""></span></div></div>
+      <div class="vline it" style="left:480px"><div><span class="ln"><img src="assets/services/line4.svg" alt=""></span></div></div>
+      <div class="vline it" style="left:720px"><div><span class="ln"><img src="assets/services/line4.svg" alt=""></span></div></div>
+      <div class="vline it" style="left:960px"><div><span class="ln"><img src="assets/services/line4.svg" alt=""></span></div></div>
+
+      <!-- sticky notes -->
+      <div class="it" style="left:187.13px; top:486.21px; width:271.336px; height:276.853px">
+        <div style="width:218px; height:226px; transform:rotate(15.81deg)"><img class="fill" src="assets/services/image94.png" alt=""></div>
+      </div>
+      <div class="it" style="left:937px; top:564px; width:246.137px; height:253.001px">
+        <div style="width:218px; height:226px; transform:rotate(7.65deg)"><img class="fill" src="assets/services/image94.png" alt=""></div>
+      </div>
+      <div class="a" style="left:179px; top:240px; width:218px; height:226px"><img class="fill" src="assets/services/image94.png" alt=""></div>
+      <div class="it" style="left:490.09px; top:197.27px; width:309.809px; height:311.451px">
+        <div style="width:218px; height:226px; transform:rotate(36.65deg)"><img class="fill" src="assets/services/image94.png" alt=""></div>
+      </div>
+      <div class="it" style="left:709px; top:489px; width:238.052px; height:245.274px">
+        <div style="width:218px; height:226px; transform:rotate(5.33deg)"><img class="fill" src="assets/services/image94.png" alt=""></div>
+      </div>
+
+      <div class="it cx" style="left:293.35px; top:315px; width:153.54px; height:106.183px">
+        <p class="note" style="width:139.508px; transform:rotate(-15.26deg)">Always designed with the user in mind!!</p>
+      </div>
+      <div class="it cx" style="left:644.95px; top:302px; width:163.891px; height:121.551px">
+        <p class="note" style="width:148.114px; height:70.809px; transform:rotate(22.21deg)">Consistency across every every ‘Interaction’</p>
+      </div>
+      <div class="it cx" style="left:831.15px; top:581.63px; width:154.551px; height:74.985px">
+        <p class="note" style="width:148.114px; height:50.307px; transform:rotate(-9.88deg)">Less CONFUSION more CLARITY</p>
+      </div>
+      <div class="it cx" style="left:1073.28px; top:661.41px; width:153.617px; height:70.163px">
+        <p class="note" style="width:148.114px; height:50.307px; transform:rotate(-7.89deg)">Every design has a purpose</p>
+      </div>
+      <div class="it cx" style="left:324.19px; top:599.57px; width:148.934px; height:72.541px">
+        <p class="note" style="width:148.114px; height:70.809px; transform:rotate(.67deg)">Ideas backed by thoughtful decisions</p>
+      </div>
+    </section>
+
+    <!-- notes that hang off the calendar -->
+    <div class="it" style="left:103.4px; top:2441.86px; width:246.137px; height:253.001px">
+      <div style="width:218px; height:226px; transform:rotate(7.65deg)"><img class="fill" src="assets/services/image94.png" alt=""></div>
+    </div>
+    <div class="it cx" style="left:229.47px; top:2535.28px; width:156.255px; height:89.987px">
+      <p class="note" style="width:148.114px; height:70.809px; transform:rotate(-7.69deg)">Accessibility is never an afterthought!!</p>
+    </div>
+    <div class="it" style="left:543px; top:2414px; width:309.591px; height:311.281px">
+      <div style="width:218px; height:226px; transform:rotate(36.41deg)"><img class="fill" src="assets/services/image94.png" alt=""></div>
+    </div>
+    <div class="it cx" style="left:694.44px; top:2524px; width:158.877px; height:118.006px">
+      <p class="note" style="width:142.901px; height:70.809px; transform:rotate(21.37deg)">Making complex things feel simple.</p>
+    </div>
+
+    <!-- How I work -->
+    <div class="a" style="left:-2px; top:2865px; width:1203px; height:1503px"><img class="fill" src="assets/services/image96.png" alt=""></div>
+    <a class="process-link" href="design-process.html" aria-label="Step by Step: Process of Designing a Product. Open the design process">
+    <div class="it" style="left:124.13px; top:3148.05px; width:977.333px; height:773.775px">
+      <div class="hit" style="width:881.864px; height:631.523px; transform:rotate(-9.9deg)">
+        <div class="lift folder-art" style="position:absolute; inset:0">
+          <div class="crop"><img src="assets/services/image97.png" alt="" style="left:-8.72%; top:-4.05%; width:115.86%; height:107.86%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="a" style="left:103px; top:3129px; width:286px; height:296px"><img class="fill" src="assets/services/image98.png" alt=""></div>
+    <div class="a" style="left:112px; top:2098px; width:122px; height:340px"><img class="fill" src="assets/services/subject1.png" alt=""></div>
+    <div class="a" style="left:843px; top:3604px; width:325px; height:384px"><img class="fill" src="assets/services/image99.png" alt=""></div>
+
+    <div class="it cx" style="left:calc(50% - 7.65px); top:3383px; width:180.702px; height:71.69px">
+      <p class="serif nowrap lift lift-text" style="font-weight:600; font-size:32px; color:var(--ink); transform:rotate(-9.58deg)">Step by Step</p>
+    </div>
+    <div class="it cx" style="left:calc(50% + 46.38px); top:3434px; width:628.761px; height:270.888px">
+      <h2 class="serif lift lift-text" style="width:608.624px; font-size:64px; color:var(--ink); transform:rotate(-9.58deg)">Process of Designing a Product</h2>
+    </div>
+    </a>
+    <div class="it cx" style="left:calc(50% + 423.67px); top:3721px; width:195.346px; height:136.749px">
+      <p class="serif" style="width:177.132px; font-weight:600; font-size:24px; color:var(--ink); transform:rotate(14.29deg)">A Great Product Is More Than Just a Pretty UI</p>
+    </div>
+
+    <div class="it" style="left:94px; top:4018px; width:161.383px; height:82.352px">
+      <a class="chip" href="design-process.html" style="width:154px; font-size:24px; transform:rotate(11.72deg)"><span style="display:inline-block; transform:rotate(-0.08deg)">Click here</span></a>
+    </div>
+    <!-- hand-drawn arrow pointing at "Click here" -->
+    <div class="it" style="left:134.64px; top:3856.58px; width:199.44px; height:184.66px">
+      <img src="assets/services/arrow.svg" alt="" width="89.6622" height="182.802" style="display:block; flex:none; transform:rotate(-131.37deg) scaleX(-1) skewX(1.47deg)">
+    </div>
+
+    <h2 class="a dm" style="left:calc(50% - 465px); top:2978px; font-size:48px; color:#000">How I work???</h2>
+  </div>
+
+</main>
+<script>
+  // Services on desktop: put the heading and tagline beside the fitted art (positions are in the art's own scaled space).
+  window.pageFit = function (m) {
+    var k = m.k, top = 123, colL = 1017 * k + 56, colW = 1136 - colL, split = m.wide && colW >= 340;
+    m.page.classList.toggle('split', split);
+    if (!split) return;
+    var x = colL + (colW - 296) / 2, mid = top + 660 * k, titleY = mid - 150, tagY = titleY + 161 + 32;
+    m.page.style.setProperty('--tx', x / k);
+    m.page.style.setProperty('--ty', (titleY - top) / k);
+    m.page.style.setProperty('--gy', (tagY - top) / k);
+  };
+</script>
+<script>
+  // Fit the 1200px design to the window. --s scales the page to the window's width. On desktop-shaped
+  // windows the opening section (.fit-hero) also shrinks by --k so it is seen whole on the first screen:
+  // the page's data-top is where it starts, data-focus where it must end, data-bottom where it really ends.
+  (function () {
+    var root = document.documentElement, page = document.querySelector('.page'), d = page.dataset;
+    var desktop = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)');
+    function fit() {
+      var s = Math.min(1, root.clientWidth / 1200), fold = innerHeight / s, wide = desktop.matches, k = 1, cut = 0;
+      root.style.setProperty('--s', s);
+      root.classList.toggle('is-desktop', wide);
+      if (wide && d.focus) {
+        var top = +d.top, focus = +d.focus, bottom = +(d.bottom || d.focus);
+        k = Math.max(+(d.minK || .6), Math.min(1, (fold - top - 28) / (focus - top)));
+        cut = (bottom - top) * (1 - k);
+      }
+      page.style.setProperty('--k', k);
+      page.style.setProperty('--cut', cut);
+      if (window.pageFit) window.pageFit({ s: s, fold: fold, wide: wide, k: k, page: page });
+    }
+    fit();
+    addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>
