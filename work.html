@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Portfolio</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* Figma frame 143:68 "work page" — 1200 × 3143 */
+  .page { --h: 3143; background: #fff; }
+  .serif { font-family: 'Enriqueta', Georgia, serif; color: var(--ink); white-space: nowrap; text-align: center; }
+
+  .portfolio {
+    font-family: 'Ephesis', cursive;
+    font-size: 128px;
+    color: var(--ink);
+    white-space: nowrap;
+    rotate: -8.44deg;
+  }
+
+  /* Folder stack */
+  .folder { position: absolute; left: 119px; width: 962px; }
+  .folder-tab { top: 40px; font-size: 32px; }
+
+  /* Each folder is one portfolio project. The folder art is a transparent cut-out, so its shadow
+     is a drop-shadow that hugs the folder's outline, soft and close like the service cards'. */
+  .folder-art { filter: drop-shadow(0 0 7px #00000047) drop-shadow(0 3px 3px #0000001f); }
+  .project {
+    display: block; color: inherit; text-decoration: none;
+    pointer-events: none;          /* only the folder-shaped area below takes the pointer */
+  }
+  /* the link itself never moves: only its contents lift, so the hit area stays put */
+  .project-body {
+    position: absolute; inset: 0;
+    transition: translate .35s cubic-bezier(.22, .7, .25, 1);
+    will-change: translate;
+  }
+  .project::before {
+    content: ""; position: absolute; inset: 0; z-index: 10;
+    pointer-events: auto;
+    /* folder outline (tab on the left), traced from the art's alpha */
+    clip-path: polygon(0 9%, 4% 1.2%, 8% 0, 31% 0, 36% 4.5%, 41% 8.5%, 45% 9.5%, 96% 10%, 100% 17%,
+                       100% 92%, 97% 98%, 50% 100%, 3% 98%, 0 91%);
+  }
+  .project.tab-right::before {
+    clip-path: polygon(100% 9%, 96% 1.2%, 92% 0, 69% 0, 64% 4.5%, 59% 8.5%, 55% 9.5%, 4% 10%, 0 17%,
+                       0 92%, 3% 98%, 50% 100%, 97% 98%, 100% 91%);
+  }
+  /* pulled up out of the stack, once, on hover / keyboard focus */
+  .project:focus-visible { outline: none; }
+  .project:hover .project-body, .project:focus-visible .project-body { translate: 0 -22px; }
+  .project:focus-visible .folder-tab, .project:focus-visible .folder-name { text-decoration: underline 3px var(--rose); text-underline-offset: 6px; }
+  .flip { transform: rotate(180deg) scaleY(-1); }
+
+  /* ---------- The folder stack opens like a drawer ----------
+     At first only the 2026 PROJECTS cover shows, sitting where the stack begins, with the three
+     project folders (and the tin) tucked out of sight behind it. Hovering, tapping or tabbing to the
+     cover opens it for good: the cover slides down to its place in the design and the folders rise
+     out from behind it, one after another, ready to click. The page is shorter by the cover's drop
+     (724px) until the stack is opened. */
+  .page { --gap: 724; height: calc((var(--h) - var(--cut, 0) - var(--gap)) * 1px); transition: height .6s cubic-bezier(.22, .7, .25, 1); }
+  .page.stack-open { --gap: 0; }
+  .stack { position: absolute; left: 0; top: 0; width: 100%; height: 0; }
+  .stack .cover, .stack .tucked {
+    transition: translate .6s cubic-bezier(.22, .7, .25, 1), opacity .45s ease, visibility 0s linear .6s;
+  }
+  .stack .cover { translate: 0 -724px; }
+  .stack .tucked { opacity: 0; visibility: hidden; }
+  .stack:not(.open) #runway-android-app { translate: 0 40px; }
+  .stack:not(.open) #runway-ios-app     { translate: 0 -148px; }
+  .stack:not(.open) #case-study         { translate: 0 -473px; }
+  .stack:not(.open) .tin                { translate: 0 200px; }
+  .stack.open .cover, .stack.open .tucked { translate: 0 0; }
+  .stack.open .tucked { opacity: 1; visibility: visible; transition-delay: 0s, 0s, 0s; }
+  /* rise one after another, the folder nearest the cover first */
+  .stack.open #case-study         { transition-delay: .05s, .05s, 0s; }
+  .stack.open #runway-ios-app     { transition-delay: .12s, .12s, 0s; }
+  .stack.open #runway-android-app { transition-delay: .19s, .19s, 0s; }
+  .stack.open .tin                { transition-delay: .26s, .26s, 0s; }
+  /* once open the cover has nothing more to show, so it no longer looks clickable */
+  .stack.open .cover::before { cursor: default; }
+
+  /* ---------- Motion (one 2s looping timeline, from Figma) ---------- */
+  .m-ticket { rotate: 24deg; animation: m-ticket 2s linear infinite; }
+  @keyframes m-ticket {
+    0%      { rotate: 24deg; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    26.465% { rotate: 17.074deg; }
+    100%    { rotate: 17.074deg; }
+  }
+
+  .m-strawberry { rotate: -49.76deg; animation: m-strawberry 2s linear infinite; }
+  @keyframes m-strawberry {
+    0%      { rotate: -49.76deg; animation-timing-function: step-end; }
+    8.645%  { rotate: -78deg; }
+    41.133% { rotate: 0deg; }
+    100%    { rotate: 0deg; }
+  }
+
+  .m-sun { opacity: .76; animation: m-sun 2s linear infinite; }
+  @keyframes m-sun {
+    0%      { opacity: .76; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    5.85%   { opacity: .44; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    11.682% { opacity: 1; }
+    100%    { opacity: 1; }
+  }
+
+  .m-cherries { transform: rotate(-12.925deg); rotate: -0.438deg; animation: m-cherries 2s linear infinite; }
+  @keyframes m-cherries {
+    0%      { rotate: -0.438deg; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    9.749%  { rotate: 7.776deg;  animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    20.428% { rotate: 35.886deg; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    41.133% { rotate: -16deg; }
+    100%    { rotate: -16deg; }
+  }
+
+  .m-bang { animation: m-bang 2s linear infinite; }
+  @keyframes m-bang {
+    0%      { rotate: 0deg; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    41.133% { rotate: -12deg; }
+    100%    { rotate: -12deg; }
+  }
+
+  .m-sparkle-big {
+    width: 108.732px; height: 138.454px;
+    animation: m-sparkle-big-size 2s linear infinite, m-sparkle-big-pop 2s linear infinite;
+  }
+  @keyframes m-sparkle-big-size {
+    0%      { width: 108.732px; height: 138.454px; }
+    21.108% { width: 105.77px;  height: 134.683px; }
+    100%    { width: 105.77px;  height: 134.683px; }
+  }
+  @keyframes m-sparkle-big-pop {
+    0%      { scale: 1; }
+    21.108% { scale: 1;    animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    38.385% { scale: 1.34; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    70.16%  { scale: 1; }
+    100%    { scale: 1; }
+  }
+
+  .m-sparkle-small { width: 56.856px; height: 73.157px; animation: m-sparkle-small 2s linear infinite; }
+  @keyframes m-sparkle-small {
+    0%      { width: 56.856px; height: 73.157px; }
+    21.712% { width: 72.25px;  height: 92.964px; }
+    100%    { width: 72.25px;  height: 92.964px; }
+  }
+
+  /* photo strip slides out of the camera */
+  .m-strip { animation: m-strip 2s linear infinite; }
+  @keyframes m-strip {
+    0%     { translate: -24px -173px; }
+    70.16% { translate: 0 0; }
+    100%   { translate: 0 0; }
+  }
+
+  .m-star {
+    width: 24px; height: 26.145px; scale: 1.55442;
+    animation: m-star-size 2s linear infinite, m-star-scale 2s linear infinite;
+  }
+  @keyframes m-star-size {
+    0%      { width: 24px; height: 26.145px; }
+    17.571% { width: 70px; height: 76.255px; }
+    100%    { width: 70px; height: 76.255px; }
+  }
+  @keyframes m-star-scale {
+    0%      { scale: 1.55442; }
+    17.571% { scale: 1.55442; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    34.59%  { scale: 1.339338; }
+    100%    { scale: 1.339338; }
+  }
+  .fit-hero { transform-origin: 600px 130px; }
+
+  /* The Portfolio notebook opens the full portfolio site. The link box has no height, so only the
+     notebook and its stickers take the pointer. It stays still under the pointer (moving it would
+     make its edges flicker in and out of hover); the hand cursor marks it as a link. */
+  .portfolio-link { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+  .portfolio-link:focus-visible { outline: none; }
+  .portfolio-link:focus-visible .portfolio { text-decoration: underline 4px var(--rose); text-underline-offset: 14px; }
+
+  /* Phones: project names on the folder tabs at a readable size */
+  @media (max-width: 699px) {
+    .folder-tab { font-size: calc(13 * var(--u)); }
+  }
+</style>
+</head>
+<body>
+<main class="page" data-top="130" data-focus="1290" data-bottom="1320" data-min-k="0.5">
+
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="work.html" aria-current="page">Work</a>
+    <a href="services.html">Services</a>
+    <a href="enquire.html">Enquire</a>
+  </nav>
+
+  <!-- Opening: the Portfolio notebook -->
+  <a class="zone fit-hero portfolio-link" href="https://natashahn.framer.website/" aria-label="Open my full portfolio">
+
+    <div class="it cx" style="left:calc(50% + 33.22px); top:228.79px; width:380.462px; height:217.029px">
+      <h1 class="portfolio">Portfolio</h1>
+    </div>
+
+    <!-- open notebook -->
+    <div class="it" style="left:3.38px; top:364.84px; width:1166.238px; height:877.323px">
+      <div style="width:1085px; height:755px; transform:rotate(-6.75deg)"><img class="fill" src="assets/work/image58.png" alt=""></div>
+    </div>
+    <div class="it" style="left:649px; top:590px; width:246.266px; height:453.008px">
+      <div style="width:170px; height:429px; transform:rotate(10.64deg)"><img class="fill" src="assets/work/image56.png" alt=""></div>
+    </div>
+    <div class="it" style="left:1019px; top:596px; width:222.167px; height:218.158px">
+      <div style="width:207.028px; height:211.273px; transform:rotate(-93.1deg)"><img class="fill" src="assets/work/image59.png" alt=""></div>
+    </div>
+    <div class="it" style="left:914.12px; top:775.45px; width:215.765px; height:178.104px">
+      <div style="width:186px; height:129px; transform:rotate(17.15deg)"><img class="fill" src="assets/work/image60.png" alt=""></div>
+    </div>
+    <div class="a" style="left:969px; top:402px; width:100px; height:94px"><img class="fill" src="assets/work/image61.png" alt=""></div>
+    <div class="a m-ticket" style="left:21px; top:449px; width:192px; height:231px"><img class="fill" src="assets/work/image62.png" alt=""></div>
+    <div class="it" style="left:253px; top:233px; width:195.975px; height:258.405px">
+      <div style="width:172px; height:242px; transform:rotate(-5.9deg)"><img class="fill" src="assets/work/image63.png" alt=""></div>
+    </div>
+    <div class="a m-strawberry" style="left:181px; top:1110px; width:194px; height:198px"><img class="fill" src="assets/work/image64.png" alt=""></div>
+    <div class="a m-sun" style="left:97px; top:793px; width:168px; height:155px"><img class="fill" src="assets/work/image65.png" alt=""></div>
+    <div class="a" style="left:399px; top:896px; width:139px; height:143px"><img class="fill" src="assets/work/image66.png" alt=""></div>
+    <div class="it" style="left:239px; top:506px; width:267.03px; height:389.9px">
+      <div style="width:367.601px; height:229.227px; transform:rotate(-96.11deg)">
+        <div class="crop"><img src="assets/work/image67.png" alt="" style="left:-5.7%; top:-60.37%; width:112.17%; height:171.95%"></div>
+      </div>
+    </div>
+    <div class="it" style="left:556.42px; top:1111.3px; width:156.15px; height:161.407px">
+      <div class="m-cherries" style="width:129px; height:136px"><img class="fill" src="assets/work/image68.png" alt=""></div>
+    </div>
+    <div class="a" style="left:250px; top:911px; width:162px; height:184px"><img class="fill" src="assets/work/image69.png" alt=""></div>
+    <div class="a m-bang" style="left:565px; top:405px; width:202px; height:202px"><img class="fill" src="assets/work/image70.png" alt=""></div>
+    <div class="it" style="left:1063px; top:1022px; width:133.914px; height:157.187px">
+      <div style="width:108.732px; height:138.454px; transform:rotate(11.38deg)">
+        <div class="m-sparkle-big" style="position:relative"><img class="fill" src="assets/work/image71.png" alt=""></div>
+      </div>
+    </div>
+    <div class="it" style="left:1045px; top:993px; width:70.173px; height:82.937px">
+      <div style="width:56.856px; height:73.157px; transform:rotate(11.38deg)">
+        <div class="m-sparkle-small" style="position:relative">
+          <div class="crop"><img src="assets/work/image71.png" alt="" style="left:0; top:-24.37%; width:125.67%; height:124.37%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="it m-strip" style="left:797px; top:647px; width:200.277px; height:469.85px">
+      <div style="width:151px; height:456px; transform:rotate(-6.32deg)"><img class="fill" src="assets/work/image57.png" alt=""></div>
+    </div>
+
+    <div class="a m-star" style="left:1014px; top:581px"><img class="fill" src="assets/work/image91.png" alt=""></div>
+    <div class="it" style="left:734.66px; top:464.86px; width:249.681px; height:215.273px">
+      <div style="width:233px; height:195px; transform:rotate(-5.19deg)"><img class="fill" src="assets/work/image55.png" alt="Instant camera"></div>
+    </div>
+  </a>
+
+  <!-- Projects: the folder stack -->
+  <div class="zone fit-after">
+   <div class="stack" id="project-stack">
+
+    <!-- tinned fish behind the folders -->
+    <div class="it tucked tin" style="left:605.19px; top:1378.84px; width:438.656px; height:383.685px">
+      <div style="width:275.996px; height:367.039px; transform:rotate(70.27deg)"><img class="fill" src="assets/work/image76.png" alt=""></div>
+    </div>
+
+    <!-- Folder: Runway Android App -->
+    <a class="folder project tucked" id="runway-android-app" href="https://natashahn.framer.website/android-presentation" style="top:1511px; height:809px" aria-label="Project: Runway Android App">
+      <div class="project-body">
+        <div class="a folder-art" style="left:0; top:0; width:962px; height:809px"><img class="fill" src="assets/work/image8.png" alt=""></div>
+        <h2 class="a cx serif folder-tab" style="left:calc(50% - 295.5px)">Runway Android App</h2>
+        <div class="it" style="left:87px; top:55px; width:442.504px; height:458.358px">
+          <div style="width:340px; height:366px; transform:rotate(160.54deg)"><img class="fill" src="assets/work/image75.png" alt=""></div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Folder: Runway iOS App -->
+    <a class="folder project tab-right tucked" id="runway-ios-app" href="https://natashahn.framer.website/ios-presenation" style="top:1699px; height:802px" aria-label="Project: Runway iOS App">
+      <div class="project-body">
+        <div class="a folder-art flip" style="left:0; top:0; width:962px; height:802px"><img class="fill" src="assets/work/image6.png" alt=""></div>
+        <h2 class="a cx serif folder-tab" style="left:calc(50% + 315px); top:45px">Runway iOS App</h2>
+        <div class="it" style="left:490.7px; top:105.73px; width:315.831px; height:374.651px">
+          <div style="width:216.163px; height:318.355px; transform:rotate(20.98deg)"><img class="fill" src="assets/work/image74.png" alt=""></div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Folder: Case Study -->
+    <a class="folder project tucked" id="case-study" href="https://natashahn.framer.website/case-study" style="top:2024px; height:805px" aria-label="Project: Case Study">
+      <div class="project-body">
+        <div class="a folder-art" style="left:0; top:0; width:962px; height:805px"><img class="fill" src="assets/work/image7.png" alt=""></div>
+        <h2 class="a cx serif folder-tab" style="left:calc(50% - 312px); top:41px">Case Study</h2>
+      </div>
+    </a>
+
+    <!-- Folder: 2026 Projects -->
+    <a class="folder project tab-right cover" id="projects-2026" href="#project-stack" style="left:88px; top:2235px; width:1018px; height:849px" aria-label="2026 Projects: show the projects inside" aria-expanded="false" aria-controls="project-stack">
+      <div class="project-body">
+        <div class="it" style="left:174.74px; top:-25.96px; width:163.543px; height:166.524px">
+          <div style="width:159.778px; height:162.831px; transform:rotate(-178.66deg)">
+            <div class="crop"><img src="assets/work/image77.png" alt="" style="left:0; top:0.22%; width:100.32%; height:99.88%"></div>
+          </div>
+        </div>
+        <div class="a folder-art flip" style="inset:0"><img class="fill" src="assets/work/image5.png" alt=""></div>
+        <div class="a" style="left:415px; top:-33px; width:125px; height:160px"><img class="fill" src="assets/work/image73.png" alt=""></div>
+        <p class="a cx serif" style="left:883px; top:38px; font-size:48px">2026</p>
+        <p class="a cx serif folder-name" style="left:512px; top:395px; font-size:128px">PROJECTS</p>
+      </div>
+    </a>
+   </div>
+  </div>
+
+</main>
+<script>
+  // Folder stack: open on mouse hover, tap/click or keyboard focus; it then stays open.
+  (function () {
+    var stack = document.getElementById('project-stack'), cover = stack.querySelector('.cover'), page = document.querySelector('.page');
+    function open() {
+      if (stack.classList.contains('open')) return;
+      stack.classList.add('open'); page.classList.add('stack-open');
+      cover.setAttribute('aria-expanded', 'true');
+      cover.setAttribute('aria-label', '2026 Projects');
+    }
+    // a real mouse movement over the cover (not the page settling under a resting pointer, nor a tap)
+    cover.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') open(); });
+    cover.addEventListener('focus', open);
+    cover.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  })();
+</script>
+<script>
+  // Fit the 1200px design to the window. --s scales the page to the window's width. On desktop-shaped
+  // windows the opening section (.fit-hero) also shrinks by --k so it is seen whole on the first screen:
+  // the page's data-top is where it starts, data-focus where it must end, data-bottom where it really ends.
+  (function () {
+    var root = document.documentElement, page = document.querySelector('.page'), d = page.dataset;
+    var desktop = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)');
+    function fit() {
+      var s = Math.min(1, root.clientWidth / 1200), fold = innerHeight / s, wide = desktop.matches, k = 1, cut = 0;
+      root.style.setProperty('--s', s);
+      root.classList.toggle('is-desktop', wide);
+      if (wide && d.focus) {
+        var top = +d.top, focus = +d.focus, bottom = +(d.bottom || d.focus);
+        k = Math.max(+(d.minK || .6), Math.min(1, (fold - top - 28) / (focus - top)));
+        cut = (bottom - top) * (1 - k);
+      }
+      page.style.setProperty('--k', k);
+      page.style.setProperty('--cut', cut);
+      if (window.pageFit) window.pageFit({ s: s, fold: fold, wide: wide, k: k, page: page });
+    }
+    fit();
+    addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>
